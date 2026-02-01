@@ -1,22 +1,4 @@
 <!DOCTYPE html>
-<!--
-        |\___/|
-        )     (
-       =\     /=
-         )===(
-        /     \
-        |     |
-       /       \
-       \       /
-  _/\_/\__  _/_/\_/\_/\_/\_/\_/\_/\_/\_/\_
-  |  |  |( (  |  |  |  |  |  |  |  |  |  |
-  |  |  | ) ) |  |  |  |  |  |  |  |  |  |
-  |  |  |(_(  |  |  |  |  |  |  |  |  |  |
-  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-  jgs|  |  |  |  |  |  |  |  |  |  |  |  |
-
-  Attempting to code since 1999!
--->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -68,31 +50,24 @@
         font-style: normal;
       }
 
-      /* Ronzino Oblique */
+      /* Necto Mono Regular */
       @font-face {
-        font-family: "Ronzino";
-        src: url("fonts/Ronzino-Oblique.woff2") format("woff2"),
-          url("fonts/Ronzino-Oblique.woff") format("woff");
+        font-family: "Necto Mono";
+        src: url("fonts/NectoMono-Regular.woff2") format("woff2");
         font-weight: 400;
-        font-style: italic;
+        font-style: normal;
       }
 
-      /* Ronzino Medium Oblique */
-      @font-face {
-        font-family: "Ronzino";
-        src: url("fonts/Ronzino-MediumOblique.woff2") format("woff2"),
-          url("fonts/Ronzino-MediumOblique.woff") format("woff");
-        font-weight: 500;
-        font-style: italic;
-      }
-
-      /* Ronzino Bold Oblique */
-      @font-face {
-        font-family: "Ronzino";
-        src: url("fonts/Ronzino-BoldOblique.woff2") format("woff2"),
-          url("fonts/Ronzino-BoldOblique.woff") format("woff");
-        font-weight: 700;
-        font-style: italic;
+      /* CSS Variables */
+      :root {
+        --cinnabar: #FF220C;
+        --green: #9DAB49;
+        --blue: #6987c9;
+        --lime: #E8FF8F;
+        --peach: #FFE5D4;
+        --purple: #F0EBFF;
+        --cream: #FFFEF7;
+        --dark: #1A1A1A;
       }
 
       /* Reset and base styles */
@@ -102,436 +77,395 @@
         box-sizing: border-box;
       }
 
-      :root {
-        --ghost-white: #f8f7ff;
-        --cinnamon-wood: #b07156;
-        --glaucous: #6987c9;
-        --mauve-shadow: #59364B;
-        --cinnabar: #f24236;
-        --collletttivo-green: #9DAB49;
-      }
-
       body {
         font-family: "Ronzino", Arial, sans-serif;
-        line-height: 1.5;
-        background-color: var(--ghost-white);
-        color: #000;
-        transition: background-color 0.3s ease, color 0.3s ease;
-        overflow: auto;
-        min-height: 100vh;
+        background-color: #fff;
+        color: var(--dark);
+        opacity: 0;
+        animation: fadeIn 0.6s ease-in forwards;
+        letter-spacing: 0.01em;
+        margin: 0;
       }
 
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+
+
+      /* Main container */
       .container {
-        display: flex;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 80px 40px;
         min-height: 100vh;
-        padding: 100px 120px;
-        gap: 80px;
       }
 
-      /* Left column */
-      .left-column {
-        width: 380px;
+      /* Hero section */
+      .hero-section {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+        margin-bottom: 100px;
+        margin-left: 140px;
+        margin-right: 140px;
+      }
+
+      /* Portrait */
+      .portrait {
         flex-shrink: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
       }
 
-      .left-column h1 {
-        font-size: 16px;
-        font-weight: 400;
-        margin-bottom: 24px;
-        line-height: 1.5;
-      }
-
-      .left-column nav a {
+      .portrait img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
         display: block;
-        color: inherit;
-        text-decoration: underline;
-        font-size: 13px;
-        line-height: 1.5;
-        transition: text-decoration 0.2s ease;
+        border: 2px solid var(--dark);
+        transition: all 0.3s ease;
       }
 
-      .left-column nav a::after {
-        content: '';
+      .portrait img:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Hero content */
+      .hero-content {
+        flex: 1;
+      }
+
+      .hero-content h1 {
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-content .role {
         display: inline-block;
-        width: 12px;
-        height: 12px;
-        margin-left: 4px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'%3E%3C/path%3E%3Cpath d='M7 7h10v10'%3E%3C/path%3E%3C/svg%3E");
-        background-size: contain;
-        background-repeat: no-repeat;
-        vertical-align: baseline;
-        transition: background-image 0.3s ease;
+        background-color: var(--dark);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-family: "Necto Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+        font-weight: 400;
       }
 
-      /* White icons on flood states */
-      body.flood-1 .left-column nav a::after,
-      body.flood-2 .left-column nav a::after,
-      body.flood-3 .left-column nav a::after,
-      body.flood-4 .left-column nav a::after,
-      body.flood-5 .left-column nav a::after {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'%3E%3C/path%3E%3Cpath d='M7 7h10v10'%3E%3C/path%3E%3C/svg%3E");
+      .hero-content .tagline {
+        font-size: 19px;
+        line-height: 1.65;
+        font-weight: 400;
+        margin-bottom: 32px;
+        color: #333;
       }
 
-      .left-column nav a:hover {
-        text-decoration: none;
-      }
-
-      /* Right column */
-      .right-column {
-        max-width: 680px;
+      .hero-content .location {
+        font-size: 15px;
+        color: #666;
         display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
+        align-items: center;
+        gap: 6px;
       }
 
-      .right-column p {
-        margin-bottom: 16px;
-        font-size: 16px;
-        line-height: 1.5;
+      .hero-content .location::before {
+        content: '📍';
+        font-size: 14px;
       }
 
-      .right-column .footer {
-        margin-top: 32px;
-        font-size: 13px;
-        line-height: 1.5;
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: #fff;
+        padding: 20px 40px;
+        margin-top: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        font-size: 15px;
       }
 
-      .footer a {
-        color: inherit;
+      footer .greeting {
+        font-family: "Necto Mono", monospace;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 400;
+      }
+
+      footer a {
+        color: #fff;
         text-decoration: underline;
+        font-weight: 400;
+        transition: opacity 0.2s ease;
       }
 
-      .footer a[target="_blank"]::after {
-        content: '';
+      footer a:hover {
+        opacity: 0.7;
+      }
+
+      /* Cards section */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+        margin-top: 80px;
+      }
+
+      .card {
+        border-radius: 12px;
+        padding: 32px;
+        border: 2px solid var(--dark);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h2 {
         display: inline-block;
-        width: 10px;
-        height: 10px;
-        margin-left: 3px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'%3E%3C/path%3E%3Cpath d='M7 7h10v10'%3E%3C/path%3E%3C/svg%3E");
-        background-size: contain;
-        background-repeat: no-repeat;
-        vertical-align: baseline;
-        transition: background-image 0.3s ease;
-      }
-
-      /* White icons in footer on flood states */
-      body.flood-1 .footer a[target="_blank"]::after,
-      body.flood-2 .footer a[target="_blank"]::after,
-      body.flood-3 .footer a[target="_blank"]::after,
-      body.flood-4 .footer a[target="_blank"]::after,
-      body.flood-5 .footer a[target="_blank"]::after {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'%3E%3C/path%3E%3Cpath d='M7 7h10v10'%3E%3C/path%3E%3C/svg%3E");
-      }
-
-      .footer a:hover {
-        text-decoration: none;
-      }
-
-      /* Hover triggers - underlined and interactive */
-      .trigger {
-        text-decoration: underline;
-        cursor: pointer;
-        position: relative;
-      }
-
-      /* Hover images */
-      .trigger[data-image]::after {
-        content: '';
-        position: fixed;
-        width: 315px;
-        height: 315px;
-        background-size: cover;
-        background-position: center;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
-        z-index: 100;
-      }
-
-      .trigger[data-image="me"]::after {
-        background-image: url('me-on-blue.png');
-        top: 80px;
-        left: 100px;
-      }
-
-      .trigger[data-image]:hover::after {
-        opacity: 1;
-      }
-
-      /* Text below photo */
-      .trigger[data-image][data-text]::before {
-        content: attr(data-text);
-        position: fixed;
+        background-color: var(--dark);
         color: #fff;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-family: "Necto Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 20px;
+        font-weight: 400;
+      }
+
+      .card p {
         font-size: 16px;
-        line-height: 1.5;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
-        z-index: 100;
+        line-height: 1.7;
+        font-weight: 400;
       }
 
-      .trigger[data-image="me"]::before {
-        top: 410px;
-        left: 100px;
-      }
-
-      .trigger[data-image][data-text]:hover::before {
-        opacity: 1;
-      }
-
-      /* Helium cat images - hidden by default */
-      .helium-image {
-        position: fixed;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-        z-index: 100;
-      }
-
-      /* Show Helium images on flood-4 (my cat hover) */
-      body.flood-4 .helium-image {
-        opacity: 1;
-      }
-
-      /* Helium cat positioning - bottom left corner */
-      .helium-6 {
-        width: 25vw; /* Responsive size - scales with viewport */
-        min-width: 300px; /* Minimum size on small screens */
-        max-width: 400px; /* Maximum size on large screens */
-        height: auto;
-        bottom: -9.375vw; /* Responsive bottom position (scales with width) */
-        left: 5vw; /* Responsive left position */
-        transform: rotate(-5deg); /* Tilted 5 degrees to the left */
-      }
-
-      /* Tooltip box - margin notes style */
-      .tooltip-box {
-        position: fixed;
+      .badge {
+        display: inline-block;
+        background-color: var(--dark);
         color: #fff;
-        font-family: "Ronzino", Arial, sans-serif;
-        font-size: 16px;
-        font-weight: 500;
-        font-style: italic;
-        line-height: 1.5;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
-        z-index: 101;
-        max-width: 320px;
+        padding: 4px 10px;
+        border-radius: 10px;
+        font-family: "Necto Mono", monospace;
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 10px;
+        margin-right: 6px;
       }
 
-      .tooltip-box p {
-        margin-bottom: 16px;
-        font-size: 16px;
-        line-height: 1.5;
+      .card-1 {
+        grid-column: 1 / 7;
+        background-color: var(--purple);
       }
 
-      .tooltip-box p:last-child {
-        margin-bottom: 0;
+      .card-2 {
+        grid-column: 1 / 7;
+        background-color: #E5E3DC;
       }
 
-      /* Position in left margin */
-      #management-tooltip {
-        top: 280px;
-        left: 60px;
+      .card-3 {
+        grid-column: 7 / 13;
+        grid-row: 1 / 3;
+        background-color: var(--lime);
       }
 
-      .tooltip-box.show {
-        opacity: 1;
-      }
-
-      /* Color flood states */
-      body.flood-1 {
-        background-color: var(--cinnamon-wood);
-        color: #fff;
-      }
-
-      body.flood-2 {
-        background-color: var(--glaucous);
-        color: #fff;
-      }
-
-      body.flood-3 {
-        background-color: var(--mauve-shadow);
-        color: #fff;
-      }
-
-      body.flood-4 {
+      /* Floating decorative shape */
+      .floaty {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
         background-color: var(--cinnabar);
-        color: #fff;
+        opacity: 0.15;
+        z-index: 0;
+        animation: float 8s ease-in-out infinite;
       }
 
-      body.flood-5 {
-        background-color: var(--collletttivo-green);
-        color: #fff;
+      .floaty-1 {
+        top: 20%;
+        right: 10%;
       }
 
-      /* Make footer white in all flood states */
-      body.flood-1 .footer,
-      body.flood-2 .footer,
-      body.flood-3 .footer,
-      body.flood-4 .footer,
-      body.flood-5 .footer {
-        color: #fff;
+      .floaty-2 {
+        bottom: 15%;
+        left: 15%;
+        background-color: var(--blue);
+        animation-delay: 2s;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @keyframes copyBounce {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .copy-bounce {
+        animation: copyBounce 0.4s ease;
       }
 
       /* Mobile styles */
-      @media (max-width: 1024px) {
-        body {
-          overflow: auto;
-          height: auto;
-        }
-
+      @media (max-width: 767px) {
         .container {
-          flex-direction: column;
           padding: 40px 24px;
+        }
+
+        .hero-section {
+          flex-direction: column;
           gap: 40px;
-          height: auto;
+          text-align: center;
+          margin-left: 0;
+          margin-right: 0;
         }
 
-        .left-column {
-          width: 100%;
+        .portrait img {
+          width: 140px;
+          height: 140px;
         }
 
-        .left-column h1 {
-          margin-bottom: 16px;
+        .hero-content h1 {
+          font-size: 32px;
         }
 
-        .right-column {
-          max-width: 100%;
+        .hero-content .tagline {
+          font-size: 18px;
         }
 
-        /* Disable color floods on mobile */
-        .trigger {
-          cursor: default;
-          pointer-events: none;
+        .hero-content .location {
+          justify-content: center;
         }
 
-        /* Remove underlines from flood-only triggers on mobile */
-        .trigger[data-flood="1"],
-        .trigger[data-flood="4"] {
-          text-decoration: none;
-        }
-
-        body.flood-1,
-        body.flood-2,
-        body.flood-3,
-        body.flood-4,
-        body.flood-5 {
-          background-color: var(--ghost-white);
-          color: #000;
-        }
-
-        body.flood-1 .footer,
-        body.flood-2 .footer,
-        body.flood-3 .footer,
-        body.flood-4 .footer,
-        body.flood-5 .footer {
-          color: inherit;
-        }
-
-        /* Hide Helium cat images on mobile - hover effects don't work on touch devices */
-        .helium-image {
+        .floaty {
           display: none;
+        }
+
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          margin-top: 40px;
+        }
+
+        .card {
+          grid-column: 1 !important;
+          padding: 20px;
+        }
+
+        .card p {
+          font-size: 15px;
+        }
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
   <body>
+    <!-- Main container -->
     <div class="container">
-      <!-- Left column -->
-      <aside class="left-column">
-        <h1>Stefanie Fiore</h1>
-        <nav>
-          <a href="https://www.linkedin.com/in/stefaniefiore/" target="_blank" class="trigger" data-flood="2">LinkedIn</a>
-          <a href="#" id="email-link" class="trigger" data-flood="3" aria-label="Click to copy email address to clipboard">Email</a>
-        </nav>
-      </aside>
+      <!-- Hero section -->
+      <section class="hero-section">
+        <div class="portrait">
+          <img src="me-on-blue.png" alt="Stefanie Fiore">
+        </div>
 
-      <!-- Right column -->
-      <main class="right-column">
-        <p>
-          Hi, I'm <span class="trigger" data-flood="1" data-image="me" data-text="You can also call me Stef.">Stefanie</span>. I'm a software delivery manager based in Toronto, Canada. I bring clarity,
-          structure, and alignment to complex work so teams can deliver
-          meaningful results.
-        </p>
+        <div class="hero-content">
+          <h1>Stefanie Fiore</h1>
+          <div class="role">Software Delivery Manager</div>
+          <p class="tagline">
+            I bring clarity, structure, and alignment to complex work so teams can deliver meaningful results.
+          </p>
+          <div class="location">Toronto, Canada</div>
+        </div>
+      </section>
 
-        <p>
-          In a past life, I graduated from Toronto Metropolitan University with
-          a Bachelor of Fine Arts in Image Arts. Somewhere between the
-          darkroom and critiques, I learned that constraint breeds creativity
-          and creating clarity from complexity is its own kind of craft.
-        </p>
+      <!-- Cards grid -->
+      <div class="cards-grid">
+        <div class="card card-1">
+          <h2>Insights</h2>
+          <p>
+            I'm interested in systems thinking, knowledge management, and mindful productivity. I see delivery management as the bridge between intention and impact. It's ensuring what we build creates value for the people who need it, while keeping stakeholders aligned and work on track.
+          </p>
+        </div>
 
-        <p>
-          I've since completed a Masters of Science in Management at the
-          University of Illinois Urbana-Champaign, where I deepened my
-          understanding of leadership and organizational behaviour by connecting
-          theory to my own real-world experience.
-        </p>
+        <div class="card card-2">
+          <h2>Outside Work</h2>
+          <p>
+            When I'm not at work, you can find me with my cat on my lap. I designed and built this website because I like learning new things.
+          </p>
+        </div>
 
-        <p>
-          When I'm not at work, you can find me with <span class="trigger" data-flood="4">my cat</span> on my lap. I
-          designed and built this website because I like learning new things.
-        </p>
-
-        <p class="footer">
-          Made with ♥ by me (and Claude).<br>
-          Hosted on Netlify. Set in Ronzino by <a href="https://www.collletttivo.it/" target="_blank" class="trigger" data-flood="5">Collletttivo</a>.<br>
-          © <span id="year"></span> Stefanie Fiore
-        </p>
-      </main>
+        <div class="card card-3">
+          <h2>Education</h2>
+          <p>
+            In a past life, I graduated from Toronto Metropolitan University with a Bachelor of Fine Arts in Image Arts. Somewhere between the darkroom and critiques, I learned how constraints can spark creativity, and that creating clarity from complexity is its own kind of craft.
+          </p>
+          <p style="margin-top: 24px;">
+            I've since completed a Masters of Science in Management at the University of Illinois Urbana-Champaign, where I deepened my understanding of leadership and organizational behaviour by connecting theory to my own real-world experience.
+          </p>
+        </div>
+      </div>
     </div>
+
+    <!-- Footer -->
+    <footer>
+      <span class="greeting">SAY HI!</span>
+      <a href="#" id="email-link">stefaniefiore@gmail.com</a>
+      <a href="https://www.linkedin.com/in/stefaniefiore/" target="_blank">LinkedIn</a>
+    </footer>
 
     <script>
       // Auto-update year
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Obfuscated email - constructed in JavaScript to prevent scraping
+      // Email copy to clipboard
       const emailLink = document.getElementById('email-link');
-      const user = 'stefaniefiore';
-      const domain = 'gmail.com';
-      const emailAddress = user + '@' + domain;
+      const emailAddress = 'stefaniefiore@gmail.com';
 
-      // Copy email to clipboard on click
       emailLink.addEventListener('click', function(e) {
         e.preventDefault();
         navigator.clipboard.writeText(emailAddress).then(function() {
-          // Store original text
           const originalText = emailLink.textContent;
-          // Show confirmation
           emailLink.textContent = 'Copied!';
-          // Reset after 2 seconds
+          emailLink.classList.add('copy-bounce');
+
           setTimeout(function() {
             emailLink.textContent = originalText;
+            emailLink.classList.remove('copy-bounce');
           }, 2000);
         }).catch(function(err) {
-          // Fallback if clipboard API fails
           console.error('Could not copy email: ', err);
           alert('Email: ' + emailAddress);
         });
       });
 
-      // Get all trigger elements
-      const triggers = document.querySelectorAll('.trigger');
-
-      triggers.forEach(trigger => {
-        trigger.addEventListener('mouseenter', function() {
-          const floodClass = 'flood-' + this.dataset.flood;
-          document.body.className = floodClass;
-        });
-
-        trigger.addEventListener('mouseleave', function() {
-          document.body.className = '';
-        });
-      });
     </script>
-
-    <!-- Helium cat image -->
-    <img src="6.png" alt="" class="helium-image helium-6">
   </body>
 </html>
